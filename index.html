@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON AURELIA — Haute Parfumerie</title>
+
+  <!-- Luxury Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-obsidian: #080607;
+      --bg-velvet: #12090d;
+      --burgundy-deep: #3d0c19;
+      --burgundy-rich: #6b1128;
+      --crimson-glow: #9e1938;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-muted: #9c7c2c;
+      --ivory: #f8f5f0;
+      --text-muted: #b3a8a2;
+      --border-gold: rgba(212, 175, 55, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Typography Helpers */
+    .font-royal { font-family: 'Cinzel', serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+
+    /* Top Gold Announcement Bar */
+    .top-ribbon {
+      background: linear-gradient(90deg, var(--bg-obsidian), var(--burgundy-deep), var(--bg-obsidian));
+      border-bottom: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 6, 7, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.2rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-logo .title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.3em;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-logo .subtitle {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-primary);
+    }
+
+    .bag-btn {
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 0.55rem 1.3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bag-btn:hover {
+      background: var(--gold-primary);
+      color: var(--bg-obsidian);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      padding: 4rem 6%;
+      background:
+        radial-gradient(circle at 75% 45%, rgba(107, 17, 40, 0.38) 0%, transparent 55%),
+        radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-velvet) 100%);
+      position: relative;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero-eyebrow {
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.6rem, 5vw, 4.6rem);
+      line-height: 1.12;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--ivory);
+    }
+
+    .hero-title span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 5.4vw, 5rem);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 60%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-royal {
+      background: linear-gradient(135deg, var(--burgundy-rich), var(--burgundy-deep));
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 1rem 2.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px rgba(107, 17, 40, 0.45);
+    }
+
+    .btn-royal:hover {
+      background: var(--gold-primary);
+      color: var(--bg-obsidian);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(248, 245, 240, 0.3);
+      color: var(--ivory);
+      padding: 1rem 2.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    /* Bespoke SVG Luxury Bottle Showcase */
+    .bottle-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .halo-ring {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: inset 0 0 60px rgba(158, 25, 56, 0.35), 0 0 80px rgba(107, 17, 40, 0.4);
+      animation: pulseGlow 5s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(0.97); opacity: 0.75; }
+      to { transform: scale(1.03); opacity: 1; }
+    }
+
+    .flacon-svg {
+      width: 280px;
+      height: auto;
+      z-index: 2;
+      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Section Shared Styling */
+    section {
+      padding: 6rem 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header .tag {
+      color: var(--gold-primary);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      margin: 0.7rem 0 1rem;
+      font-weight: 500;
+    }
+
+    .divider-gold {
+      width: 70px;
+      height: 1px;
+      background: var(--gold-primary);
+      margin: 0 auto;
+    }
+
+    /* Collection Grid */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .perfume-card {
+      background: linear-gradient(160deg, #140b0e 0%, #0b0809 100%);
+      border: 1px solid var(--border-gold);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 18px 40px rgba(107, 17, 40, 0.3);
+    }
+
+    .edition-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: var(--burgundy-deep);
+      border: 1px solid var(--border-gold);
+      padding: 0.25rem 0.65rem;
+    }
+
+    .swatch-orb {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0.5rem auto 1.5rem;
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .orb-crimson { background: radial-gradient(circle at 30% 30%, #9e1938, #2b0610); }
+    .orb-obsidian { background: radial-gradient(circle at 30% 30%, #3a2e28, #090708); }
+    .orb-velvet { background: radial-gradient(circle at 30% 30%, #5c1945, #1b0614); }
+
+    .perfume-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+
+    .notes-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .perfume-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 1.2rem;
+    }
+
+    .price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold-primary);
+    }
+
+    .add-cart-btn {
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--ivory);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--gold-primary);
+      color: var(--bg-obsidian);
+    }
+
+    /* Interactive Olfactory Pyramid */
+    .alchemy-box {
+      background: linear-gradient(135deg, var(--burgundy-deep) 0%, #14080c 100%);
+      border: 1px solid var(--border-gold);
+      padding: 3.5rem 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .note-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .note-tab {
+      background: rgba(8, 6, 7, 0.6);
+      border: 1px solid var(--border-gold);
+      color: var(--ivory);
+      padding: 0.75rem 1.8rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .note-tab.active, .note-tab:hover {
+      background: var(--gold-primary);
+      color: var(--bg-obsidian);
+      border-color: var(--gold-primary);
+    }
+
+    .note-display {
+      padding: 1.5rem;
+      background: rgba(8, 6, 7, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .note-display h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .note-display p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #050404;
+      border-top: 1px solid var(--border-gold);
+      padding: 3.5rem 6% 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-note {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    /* Cart Drawer Modal */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 360px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #0e080a;
+      border-left: 1px solid var(--gold-primary);
+      z-index: 200;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s ease;
+    }
+
+    .drawer.open { right: 0; }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 1rem;
+    }
+
+    .close-drawer {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 3.5rem; }
+      .hero-desc { margin: 0 auto 2.5rem; }
+      .hero-actions { justify-content: center; }
+      nav { display: none; }
+      .halo-ring { width: 290px; height: 290px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ribbon">
+    Complimentary Engraving &amp; Velvet Gift Coffret on All Royal Extrait Orders
+  </div>
+
+  <header>
+    <a href="#" class="brand-logo">
+      <span class="title">MAISON AURELIA</span>
+      <span class="subtitle">PARIS • GRASSE</span>
+    </a>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#alchemy">Alchemy</a>
+      <a href="#heritage">Heritage</a>
+    </nav>
+    <button class="bag-btn" onclick="toggleDrawer()">Bag (<span id="bag-count">0</span>)</button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">Extrait de Parfum • Privé Edition</span>
+        <h1 class="hero-title">
+          The Sovereign Art of
+          <span>Nocturnal Elegance</span>
+        </h1>
+        <p class="hero-desc">
+          Macerated in oak barrels in Grasse and bottled in hand-cut obsidian glass.
+          Rare Damascus rose, aged Cambodian oud, and smoked saffron distilled for those who command the room in silence.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn-royal">Explore The Vault</a>
+          <a href="#alchemy" class="btn-outline">Olfactory Notes</a>
+        </div>
+      </div>
+
+      <!-- Pure Vector Luxury Flacon (Zero external files needed) -->
+      <div class="bottle-stage">
+        <div class="halo-ring"></div>
+        <svg class="flacon-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3e5ab"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#8a6818"/>
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a0a14"/>
+              <stop offset="50%" stop-color="#110609"/>
+              <stop offset="100%" stop-color="#4a0e20"/>
+            </linearGradient>
+          </defs>
+          <!-- Cap -->
+          <rect x="115" y="25" width="70" height="52" rx="4" fill="url(#goldGrad)"/>
+          <rect x="122" y="32" width="56" height="38" fill="none" stroke="#1a1205" stroke-width="1.5"/>
+          <!-- Collar -->
+          <rect x="128" y="77" width="44" height="22" fill="url(#goldGrad)"/>
+          <!-- Glass Body -->
+          <rect x="65" y="99" width="170" height="265" rx="14" fill="url(#glassGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <!-- Inner Glass Bevel -->
+          <rect x="78" y="112" width="144" height="239" rx="8" fill="none" stroke="rgba(243,229,171,0.22)" stroke-width="1"/>
+          <!-- Gold Plaque Label -->
+          <rect x="92" y="155" width="116" height="145" fill="#090607" stroke="url(#goldGrad)" stroke-width="1.8"/>
+          <text x="150" y="195" text-anchor="middle" fill="#d4af37" font-family="Cinzel, serif" font-size="11" letter-spacing="3">AURELIA</text>
+          <line x1="115" y1="208" x2="185" y2="208" stroke="#d4af37" stroke-width="0.8"/>
+          <text x="150" y="234" text-anchor="middle" fill="#f8f5f0" font-family="Cinzel, serif" font-size="13" letter-spacing="2">ROUGE</text>
+          <text x="150" y="252" text-anchor="middle" fill="#f3e5ab" font-family="Cormorant Garamond, serif" font-style="italic" font-size="14">Impérial</text>
+          <text x="150" y="282" text-anchor="middle" fill="#9c7c2c" font-family="Montserrat, sans-serif" font-size="7" letter-spacing="2">EXTRAIT 100 ML</text>
+          <!-- Base Pedestal -->
+          <rect x="72" y="364" width="156" height="14" rx="3" fill="url(#goldGrad)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Signature Collection -->
+    <section id="collection">
+      <div class="section-header">
+        <span class="tag">Les Extraits Royaux</span>
+        <h2>The Signature Vault</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="collection-grid">
+        <article class="perfume-card">
+          <span class="edition-badge">Bestseller</span>
+          <div class="swatch-orb orb-crimson">I</div>
+          <h3>ROUGE IMPÉRIAL</h3>
+          <div class="notes-line">Blood Saffron • Velvet Rose • Ambergris</div>
+          <p>An opulent burgundy elixir layered with spiced Iranian saffron and midnight damask petals.</p>
+          <div class="price-row">
+            <span class="price">$340</span>
+            <button class="add-cart-btn" onclick="addToBag('Rouge Impérial', 340)">Acquire</button>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <span class="edition-badge">Rare Reserve</span>
+          <div class="swatch-orb orb-obsidian">II</div>
+          <h3>NOIR SOUVERAIN</h3>
+          <div class="notes-line">Aged Oud • Black Leather • Smoked Vanilla</div>
+          <p>Twenty-year-aged agarwood wrapped in dark suede, incense resin, and warm Madagascar vanilla.</p>
+          <div class="price-row">
+            <span class="price">$390</span>
+            <button class="add-cart-btn" onclick="addToBag('Noir Souverain', 390)">Acquire</button>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <span class="edition-badge">Limited</span>
+          <div class="swatch-orb orb-velvet">III</div>
+          <h3>VELOURS POURPRE</h3>
+          <div class="notes-line">Black Plum • Iris Pallida • White Musk</div>
+          <p>A regal, powdery embrace of Florentine iris butter, dark plum nectar, and crystalline musk.</p>
+          <div class="price-row">
+            <span class="price">$360</span>
+            <button class="add-cart-btn" onclick="addToBag('Velours Pourpre', 360)">Acquire</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Olfactory Pyramid -->
+    <section id="alchemy">
+      <div class="alchemy-box">
+        <span class="hero-eyebrow">Interactive Composition</span>
+        <h2 class="font-royal" style="font-size: 2.2rem;">The Olfactory Pyramid</h2>
+        <div class="note-tabs">
+          <button class="note-tab active" onclick="showNote('top', this)">Top Notes</button>
+          <button class="note-tab" onclick="showNote('heart', this)">Heart Notes</button>
+          <button class="note-tab" onclick="showNote('base', this)">Base Notes</button>
+        </div>
+        <div class="note-display" id="note-display">
+          <h4>Red Saffron, Calabrian Bergamot &amp; Pink Peppercorn</h4>
+          <p>The initial impression opens with a luminous spark of hand-harvested saffron threads and crisp citrus zest that commands immediate intrigue.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Section -->
+    <section id="heritage" style="text-align: center; max-width: 780px; margin: 0 auto;">
+      <span class="hero-eyebrow">Since 1894</span>
+      <h2 class="font-royal" style="font-size: 2.2rem; margin-bottom: 1.2rem;">Crafted Without Compromise</h2>
+      <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.9;">
+        Every flacon of Maison Aurelia contains a 38% pure perfume oil concentration—matured for six months in dark cellars to achieve unmatched longevity and an unmistakable royal sillage.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">MAISON AURELIA</div>
+    <p class="footer-note">24 Place Vendôme, Paris • Haute Parfumerie</p>
+  </footer>
+
+  <!-- Interactive Shopping Bag Drawer -->
+  <div class="drawer" id="bag-drawer">
+    <div>
+      <div class="drawer-header">
+        <span class="font-royal" style="letter-spacing: 0.2em; color: var(--gold-primary);">YOUR COFFRET</span>
+        <button class="close-drawer" onclick="toggleDrawer()">&times;</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Your coffret is currently empty.</p>
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-family: 'Cinzel', serif;">
+        <span>Total</span>
+        <span id="cart-total" style="color: var(--gold-primary);">$0</span>
+      </div>
+      <button class="btn-royal" style="width: 100%;" onclick="checkout()">Complete Private Order</button>
+    </div>
+  </div>
+
+  <script>
+    const notesData = {
+      top: {
+        title: "Red Saffron, Calabrian Bergamot & Pink Peppercorn",
+        desc: "The initial impression opens with a luminous spark of hand-harvested saffron threads and crisp citrus zest that commands immediate intrigue."
+      },
+      heart: {
+        title: "Damascus Rose, Iris Pallida & Dark Plum",
+        desc: "At the core, velvety burgundy petals intertwine with rare Florentine iris butter for an aristocratic floral depth."
+      },
+      base: {
+        title: "Aged Cambodian Oud, Ambergris & Smoked Vanilla",
+        desc: "A lingering, hypnotic trail anchored by twenty-year-old agarwood and warm resinous amber that lasts over 18 hours on skin."
+      }
+    };
+
+    function showNote(level, btn) {
+      document.querySelectorAll('.note-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('note-display');
+      box.innerHTML = `<h4>${notesData[level].title}</h4><p>${notesData[level].desc}</p>`;
+    }
+
+    let bag = [];
+
+    function toggleDrawer() {
+      document.getElementById('bag-drawer').classList.toggle('open');
+    }
+
+    function addToBag(name, price) {
+      bag.push({ name, price });
+      renderBag();
+      document.getElementById('bag-drawer').classList.add('open');
+    }
+
+    function renderBag() {
+      document.getElementById('bag-count').textContent = bag.length;
+      const container = document.getElementById('cart-items');
+      if (bag.length === 0) {
+        container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">Your coffret is currently empty.</p>';
+        document.getElementById('cart-total').textContent = '$0';
+        return;
+      }
+      let total = 0;
+      container.innerHTML = bag.map(item => {
+        total += item.price;
+        return `<div class="cart-item"><span>${item.name}</span><span style="color: var(--gold-primary);">$${item.price}</span></div>`;
+      }).join('');
+      document.getElementById('cart-total').textContent = '$' + total;
+    }
+
+    function checkout() {
+      if (bag.length === 0) {
+        alert('Please select a fragrance first.');
+        return;
+      }
+      alert('Thank you. Your private order from Maison Aurelia has been reserved.');
+      bag = [];
+      renderBag();
+      toggleDrawer();
+    }
+  </script>
+</body>
+</html>
